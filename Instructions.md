@@ -43,6 +43,17 @@ The following declarations should be made in the preamble before `\begin{documen
   * Insert your citizenship/nationality. Whatever you enter can be called with `\DisplayCitizenship`
 * `\SetDPOB{<date and place of birth}`
   * Insert your date and place of birth. According to the DIN 5008, the ISO standard date of YYYY-MM-DD is preferred. Whatever your enter can be called with `\DisplayDPOB`
+### Accent Color
+The default accent color is called Ultramarine Blue. Any color can be used, but they will need to first be defined and then assigned to `accentColor`. The following colors are preprogrammed as options
+* UltramarineBlue: 2E5EFF
+* YellowGreen: 36AB00
+* Fuchsia: F500E4
+* Tangerine: F58B00
+* ElectricViolet: 8B00F5
+* Coquelicot: F53900
+* Rose: FF0F80
+
+New colors can be defined and named using `\definecolor{<name>}{HTML}{<hex value>}`. Once a color is named, or if the color is preprogrammed, the accent color can be changed with `\colorlet{accentColor}{<color name>}`.
 
 # US-Specific Command
 Since the US resume has a heading on every resume page, the header needs to be created. There is no default header. Use the below command to create the header.
@@ -63,3 +74,53 @@ Since the German CV does not have a heading, a header needs to be included on th
     {<location of your picture>}
 ```
 The subheading will appear below your name. Please make sure your picture is saved as a square. Any square image will fill the space appropriately without any warping. You details such as name, address, phone number, etc. will automatically be read from the parameters set in the preamble.
+
+# Document Commands
+The following commands should be used within your document to create your CV/Resume and optional cover letter.
+
+* `\MakeCoverLetter{}{}{}{}{}{}{}{}{}`
+  * This command creates your cover letter (see further details below). Each entry accepts standard LaTeX notation. So for example, to provide three a three line address, you can enter `123 Main Street\\Anytown, NY 12345\\USA`
+```
+\MakeCoverLetter
+	{<your name>}
+	{<your address>}
+	{<your recipient>}
+	{<the address of your recipient>}
+	{<the subject for your letter>}	
+	{<your greeting/opening>}
+	{<the body of your cover letter>}
+	{<your salutation>}
+	{<location of an image of your signature>}
+```
+
+* `\cvsection{<section name>}{<section contents>}`
+  * This command creates a CV/resume section. The section will be named whatever name you provide it. The contents should be entered as standard LaTeX code. The class currently functions properly with the following contents:
+    * Any number of `\cventry`
+    * A `\cvsectionlist`
+    * A `\cvpara`
+
+* `\cventry{}{}{}{}{}`
+  * This command creates a standard CV entry that would be expected in an education or experience section.
+    * The final parameter is best either left blank or made a `\cvitemize`
+    * For German CV's, if the GPA is to be included, it is recommended to include it in the institution line following a `\hfill` command. For example `Awesome University \hfill GPA 1.0`. This will right justify the GPA on the same line as the institution
+    * It is recommended dates be entered with tilde spaces to keep months and years together, as in `Jan~2019 - Feb~2020`
+```
+	\cventry
+		{<date range>}
+		{<position or degree>}
+		{<institution or company>}
+		{<location>}
+		{<contents>}
+```
+
+* `\cvitemize{<your list>}`
+  * This command creates a bulleted list. Enter each bullet as an `\item`
+* `\cvsectionlist{<entries>}`
+  * This command creates a section of simple lists. This is recommended for either a skills section or listing personal projects. It is intended for each entry inside the section list to be a `\cvlistitem`
+* `\cvlistitem{<title>}{<description/contents>}{<URL for hyperlink - can be blank, but must be included>}`
+  * designed to be used together with `\cvsectionlist`
+* `\cvpara{}`
+  * This command is intended to allow for a freely written section, such as a summary or objective section
+* `\DisplaySignature{<location of signature file>}{<city>}`
+  * Since German CVs should be signed and include the city, this command will include your signature, the date, and your city
+
