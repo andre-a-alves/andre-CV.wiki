@@ -1,1 +1,1 @@
-Welcome to the andre-CV wiki!
+[Instructions on how to use the class can be found here.](https://github.com/andre-a-alves/andre-CV/wiki/Instructions)
