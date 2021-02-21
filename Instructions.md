@@ -37,10 +37,18 @@ The following declarations should be made in the preamble before `\begin{documen
   * Insert your GitHub profile name. For example, a GitHub URL of https://www.github.com/andre-a-alves would be entered as `andre-a-alves`. Whatever you enter can be displayed with `\DisplayGithub` or `\DisplayGithubIcon`, with the difference being that the second command will include a GitHub icon to the left of your display name. Both options will create a hyperlink to your GitHub profile
 * `\SetLinkedIn{<your LinkedIn URL name>}`
   * Insert your LinkedIn URL name. For example, a LinkedIn URL of https://www.linkedin.com/in/andre-a-alves would be entered as `andre-a-alves`. Whatever you enter can be displayed with `\DisplayLinkedIn` or `\DisplayLinkedInIcon`, with the difference being that the second command will include a LinkedIn icon to the left of your display name. Both options will create a hyperlink to your LinkedIn profile
+* `\SetXing{<your Xing URL name>}`
+  * Insert your Xing URL name. For example, a Xing URL of https://www.xing.com/profile/Andre_Alves12 would be entered as `Andre\_Alves12`. Whatever you enter can be displayed with `\DisplayXing` or `\DisplayXingIcon`, with the difference being that the second command will include a Xing icon to the left of your display name. Both options will create a hyperlink to your Xing profile
+* `\SetHomepage{<your homepage URL minus https://>}`
+  * Insert your homepage URL without https://. For example, a URL of https://www.andre-a-alves.com would be entered as `www.andre-a-alves.com`. Whatever you enter can be displayed with `\DisplayHomepage` or `\DisplayHomepageIcon`, with the difference being that the second command will include an icon to the left of your display name. Both options will create a hyperlink to your homepage
 * `\SetPhone{<your phone number>}`
   * Insert your phone number. Note that German numbers should be entered as `0123 456789` or `+49 123 456789` according to the DIN 5008. US standard practice is simple `123-456-7890` or `1-234-567-8910` per convention. Whatever your enter can be called with `\DisplayPhone`
 * `\SetCitizenship{<nationality>}`
   * Insert your citizenship/nationality. Whatever you enter can be called with `\DisplayCitizenship`
+* `\SetMaritalStatus{<status>}`
+  * Insert your marital status. Whatever you enter can be called with `\DisplayMaritalStatus`
+* `\SetFamilySize{<family size>}`
+  * Insert your family size. Whatever you enter can be called with `\DisplayFamilySize`
 * `\SetDPOB{<date and place of birth}`
   * Insert your date and place of birth. According to the DIN 5008, the ISO standard date of YYYY-MM-DD is preferred. Whatever your enter can be called with `\DisplayDPOB`
 ### Accent Color
@@ -66,14 +74,30 @@ Since the US resume has a heading on every resume page, the header needs to be c
     {\DisplayTown \hspace*{3mm} \color{accentColor} \DisplayGithubIcon \hspace*{3mm} \DisplayLinkedInIcon}
 ```
 
-# Euro-Specific Command
+# Euro-Specific Commands
 Since the German CV does not have a heading, a header needs to be included on the first page. The header can be inserted using the below command
 ```
 \DisplayHeader
     {<subheading>}
     {<location of your picture>}
 ```
-The subheading will appear below your name. Please make sure your picture is saved as a square. Any square image will fill the space appropriately without any warping. You details such as name, address, phone number, etc. will automatically be read from the parameters set in the preamble.
+To change the size of your picture, enter the following command in the preamble, specifying the display size. The default display size is 6cm.
+```
+\ChangePictureWidth{<size>}
+```
+The subheading will appear below your name. Please make sure your picture is saved as a square. Any square image will fill the space appropriately without any warping. Any details you have declared in the preamble will be included in the header in the following order:
+* Address
+* Phone Number
+* Email
+* Citizenship
+* DPOB
+* Marital Status
+* Family Size
+* Github Profile
+* LinkedIn Profile
+* Xing Profile
+* Home Page
+
 
 # Document Commands
 The following commands should be used within your document to create your CV/Resume and optional cover letter.
